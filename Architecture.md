@@ -1,5 +1,7 @@
 #### ![Miru](https://github.com/jivesoftware/miru/wiki/images/miru-logo.png)
 
+
+![architecture](https://github.com/jivesoftware/miru/wiki/images/arch.png)
 #### Services
 
 * miru-wal
@@ -18,8 +20,10 @@
 
   The point of egress for clients. The reader maintains up-to-date indexes for any replica sets it has been assigned, and serves queries on behalf of any tenant for which it holds a replica.
 
-![architecture](https://github.com/jivesoftware/miru/wiki/images/arch.png)
 
+
+
+![architecture](https://github.com/jivesoftware/miru/wiki/images/arch-ingress.png)
 ### Ingress: Step by step
 
 1. The client delivers a batch of activity for a specific tenant to *miru-writer* in a single HTTP request.
@@ -32,10 +36,25 @@
 4. Blah
 
 
-![architecture](https://github.com/jivesoftware/miru/wiki/images/arch-ingress.png)
+![architecture](https://github.com/jivesoftware/miru/wiki/images/arch-query.png)
 
-TODO insert query diagram
-TODO insert ingress diagram explanation
+### Query: Step by step
+
+1. bla
+
+
+![architecture](https://github.com/jivesoftware/miru/wiki/images/arch-manage.png)
+
+### Manage: Step by step
+
+1. bla
+
+![architecture](https://github.com/jivesoftware/miru/wiki/images/arch-pull-repair.png)
+
+### Pull Repair: Step by step
+
+1. bla
+
 
 
 #### How does Miru manage thousands of tenants and hundreds of thousands of partitions?
