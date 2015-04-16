@@ -46,14 +46,12 @@ Miru's coordination of routing, partition location, and replication is async and
 
 ----------
 #### Pull Repair: Step by step
-We want updates and read tracking to appear in active users inboxes as soon as possible we rely on a push model explained above and are backed up by a pull model. The following diagram shows how the pull mechanisms works. This in conjuncture with push model gives us low latency ingress with fault tolerance. 
+We want updates and read tracking to appear in inboxes for active users as soon as possible, so we rely on a push model (explained above) that is backed up by a pull model. The following diagram shows how the pull mechanism works. This capability, in conjunction with the push model, gives us low latency ingress with fault tolerance. 
 
 ![architecture](https://github.com/jivesoftware/miru/wiki/images/arch-pull-repair.png)
 
 1. Each *miru-reader* pulls from the activity WAL for any of its hosted partitions that are still active (receiving ingress). It applies any changes that may have been missed during *miru-writer's* best-effort push.
 2. In the background, each *miru-reader* polls *miru-manage* for the list of tenant partitions it needs to serve, and automatically adjusts its hosted partitions accordingly.
-
-Push (Latency) -> backed up by <- Pull (Fault tolerance)
 
 Now that we have a clear understanding of how "Push backed up by Pull" works, let’s look at how it addresses failure cases.
 
