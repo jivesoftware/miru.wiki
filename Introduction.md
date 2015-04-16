@@ -31,3 +31,4 @@ If you remove all of the scoring concerns from Lucene you are left with bitsets 
  * The ability to count the number of aggregate activities on a followable that have happened since a point in time within a given stream.
  * The ability to only return results which a given user is authorized to see.
  * The ability to perform full-text searches of streams.
+ * The ability to generate a waveform from the result set of any query looking back and across dynamic time ranges.
