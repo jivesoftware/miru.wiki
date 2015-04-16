@@ -1,1 +1,1 @@
-Welcome to the miru wiki!
+![Alt Basic Cluster](images/miru-logo.png)
