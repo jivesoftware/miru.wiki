@@ -1,1 +1,2 @@
-Welcome to the miru wiki!
+![Alt Logo](wiki/images/miru-logo.png)
+
