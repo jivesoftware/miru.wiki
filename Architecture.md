@@ -1,6 +1,5 @@
 #### ![Miru](https://github.com/jivesoftware/miru/wiki/images/miru-logo.png)
 
-TODO insert architecture diagram
 ![architecture](https://github.com/jivesoftware/miru/wiki/images/arch.png)
 
 Miru Services:
