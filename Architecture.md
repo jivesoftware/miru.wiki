@@ -20,10 +20,10 @@ How does Miru system achieve scalability and high availability? Miru indexes are
 Now that we have a clear understanding on how ‘Push backed up by Pull’ works, let’s look at how it addresses failure cases.
 
 	Push -> backed up by <- Pull (Fault tolerance)
-1. HBase is down. 
- ...* Miru Client will not be able to send new activities
- ...* Miru Client will not be able to add activities to the WAL.
- ...* Miru Client will only be able to route queries to last know (caches) partition topology.
-2. One or more of the Miru Services are down, In a full GC, or unable to keep up with ingress.
- ...* Miru client will not be able to forward events to downed services however downed, garbage collecting, or drowning services will be able to catch up from the activity WAL.
+1. HBase Region is down
+...* Miru Client will not be able to send new activities
+...* Miru Client will not be able to add activities to the WAL.
+...* Miru Client will only be able to route queries to last know (caches) partition topology.
+2. One or more of the Miru Services are down, In a full GC, or unable to keep up with ingress
+...* Miru client will not be able to forward events to downed services however downed, garbage collecting, or drowning services will be able to catch up from the activity WAL.
 
