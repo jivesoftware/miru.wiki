@@ -41,6 +41,8 @@
 
 ----------
 #### Pull Repair: Step by step
+We want activities and read tracking to appear in active users inboxes as soon as possible we rely on a push model explained above and are backed up by a pull model. The following diagram shows how push and pull mechanisms work together to give us low latency ingress with fault tolerance. 
+
 ![architecture](https://github.com/jivesoftware/miru/wiki/images/arch-pull-repair.png)
 
 1. Each *miru-reader* pulls from the activity WAL for any of its hosted partitions that are still active (receiving ingress). It applies any changes that may have been missed during *miru-writer's* best-effort push.
@@ -57,6 +59,7 @@ Now that we have a clear understanding of how "Push backed up by Pull" works, le
 2. One or more services are down, in a full GC, or unable to keep up with ingress
   * Client cannot forward events to downed services; however, downed, garbage collecting, or drowning services will catch up from the activity WAL
 
+----------
 #### How does Miru manage thousands of tenants and hundreds of thousands of partitions?
 
 Currently, HBase is used as the system of record for all activities across all tenants and their partitions. These activities are write-time partitioned and stored in activity timestamp order. Miru maintains a separate record (in HBase or an alternative durable, HA store) which maps tenant ID and time-ordered partition ID to a list of hosts (its replica set).
@@ -71,5 +74,4 @@ Several tables (HBase or alternative) are maintained by Miru to track partitions
 2. Replication: A mapping of tenant-partition tuples to a list of hosts
 3. Topology: A mapping of tenant-partition-host tuples to their replication status (offline, rebuilding, online)
 
-Since we want activities and read tracking to appear in active users inboxes as soon as possible we rely on a push model backed up by a pull model. The following diagram shows how push and pull mechanisms work together to give us low latency ingress with fault tolerance. 
 
