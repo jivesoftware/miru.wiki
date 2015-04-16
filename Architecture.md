@@ -1,6 +1,5 @@
 #### ![Miru](https://github.com/jivesoftware/miru/wiki/images/miru-logo.png)
 
-
 #### Services
 ![architecture](https://github.com/jivesoftware/miru/wiki/images/arch.png)
 
@@ -20,9 +19,6 @@
 
   The point of egress for clients. The reader maintains up-to-date indexes for any replica sets it has been assigned, and serves queries on behalf of any tenant for which it holds a replica.
 
-
-
-
 ### Ingress: Step by step
 ![architecture](https://github.com/jivesoftware/miru/wiki/images/arch-ingress.png)
 
@@ -33,15 +29,15 @@
   * The *miru-writer* which performs the partition rollover elects an initial replica set and notifies *miru-manage*.
   * Any sibling *miru-writers* detect and align themselves to the new partition after the short cache period has elapsed.
 3. The batch of activity is partitioned according to the cursor and written to *miru-wal*, where it is time-ordered within each tenant partition.
-4. Blah
-
+4. An attempt is made to deliver the partitioned activity to the *miru-readers* in the replica set. Failure during this leg is considered acceptable since *miru-readers* can repair from the WAL (see below).
 
 ### Query: Step by step
 ![architecture](https://github.com/jivesoftware/miru/wiki/images/arch-query.png)
 
-
-1. bla
-
+1. A client queries *miru-reader* for a specific tenant using a query plugin (see [Plugins](/jivesoftware/miru/wiki/Plugins)).
+2. A plugin receiver in *miru-reader* constructs a "solvable" and delegates to the internal query service.
+3. The tenant topology is fetched from *miru-manage* in order to route the query. Topology includes online/health status in order to select the ideal route (best replicas) through the topology. The topology is cached locally and fetched in bulk by a background task.
+4. With an ideal route selected, the primary *miru-reader* delivers the "solvable" to itself and/or to other *miru-readers* in the topology. Using [95th percentile failover](http://cacm.acm.org/magazines/2013/2/160173-the-tail-at-scale/abstract), the primary *miru-reader* collects the results and merges them incrementally for each subsequent tenant partition until the query is deemed "solved" and a response is delivered to the client.
 
 ### Manage: Step by step
 ![architecture](https://github.com/jivesoftware/miru/wiki/images/arch-manage.png)
@@ -88,5 +84,4 @@ Several tables (HBase or alternative) are maintained by Miru to track partitions
 3. Topology: A mapping of tenant-partition-host tuples to their replication status (offline, rebuilding, online)
 
 Since we want activities and read tracking to appear in active users inboxes as soon as possible we rely on a push model backed up by a pull model. The following diagram shows how push and pull mechanisms work together to give us low latency ingress with fault tolerance. 
-
 
