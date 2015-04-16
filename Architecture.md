@@ -1,8 +1,8 @@
 #### ![Miru](https://github.com/jivesoftware/miru/wiki/images/miru-logo.png)
 
 
-![architecture](https://github.com/jivesoftware/miru/wiki/images/arch.png)
 #### Services
+![architecture](https://github.com/jivesoftware/miru/wiki/images/arch.png)
 
 * miru-wal
 
@@ -23,8 +23,8 @@
 
 
 
-![architecture](https://github.com/jivesoftware/miru/wiki/images/arch-ingress.png)
 ### Ingress: Step by step
+![architecture](https://github.com/jivesoftware/miru/wiki/images/arch-ingress.png)
 
 1. The client delivers a batch of activity for a specific tenant to *miru-writer* in a single HTTP request.
 2. The cursor (active partition) for the ingress tenant is retrieved from *miru-manage* by *miru-writer*.
@@ -36,26 +36,39 @@
 4. Blah
 
 
+### Query: Step by step
 ![architecture](https://github.com/jivesoftware/miru/wiki/images/arch-query.png)
 
-### Query: Step by step
 
 1. bla
 
-
-![architecture](https://github.com/jivesoftware/miru/wiki/images/arch-manage.png)
 
 ### Manage: Step by step
+![architecture](https://github.com/jivesoftware/miru/wiki/images/arch-manage.png)
+
 
 1. bla
-
-![architecture](https://github.com/jivesoftware/miru/wiki/images/arch-pull-repair.png)
 
 ### Pull Repair: Step by step
+![architecture](https://github.com/jivesoftware/miru/wiki/images/arch-pull-repair.png)
+
 
 1. bla
 
 
+
+```
+Push (Latency) -> backed up by <- Pull (Fault tolerance)
+```
+
+Now that we have a clear understanding of how "Push backed up by Pull" works, let’s look at how it addresses failure cases.
+
+1. HBase region is down
+  * Client cannot send new activities
+  * Client cannot add activities to the WAL
+  * Client can only route queries to last known (cached) partition topology
+2. One or more services are down, in a full GC, or unable to keep up with ingress
+  * Client cannot forward events to downed services; however, downed, garbage collecting, or drowning services will catch up from the activity WAL
 
 #### How does Miru manage thousands of tenants and hundreds of thousands of partitions?
 
@@ -80,15 +93,3 @@ Since we want activities and read tracking to appear in active users inboxes as 
 3. A best-effort attempt is made by *miru-writer* to deliver the events to the responsible *miru-readers*. If for any reason the events cannot be sent, *miru-writer* simply gives up. The failed events will be processed when the responsible *miru-readers* make their next pull request for the partition (see next step).
 4. Each *miru-reader* polls *miru-manage* for the list of tenant partitions it needs to serve, and automatically adjusts what its serves accordingly. Each *miru-reader* additionally pulls from the activity WAL for active partitions, applying any changes that may have been missed during *miru-writer's* best-effort push.
 
-```
-Push (Latency) -> backed up by <- Pull (Fault tolerance)
-```
-
-Now that we have a clear understanding of how "Push backed up by Pull" works, let’s look at how it addresses failure cases.
-
-1. HBase region is down
-  * Client cannot send new activities
-  * Client cannot add activities to the WAL
-  * Client can only route queries to last known (cached) partition topology
-2. One or more services are down, in a full GC, or unable to keep up with ingress
-  * Client cannot forward events to downed services; however, downed, garbage collecting, or drowning services will catch up from the activity WAL
