@@ -1,5 +1,24 @@
 #### ![Miru](https://github.com/jivesoftware/miru/wiki/images/miru-logo.png) Architecture
 
+TODO insert architecture diagram
+
+Miru Services:
+* Miru WAL
+    * TODO Description 
+* Miru Manage
+    * TODO Description (link to Amza)
+* Miru Writer
+    * TODO Description (link to Amza)
+* Miru Reader
+    *TODO Description
+
+
+TODO insert ingress diagram
+TODO insert ingress diagram explanation
+
+
+TODO insert query diagram
+TODO insert ingress diagram explanation
 
 
 How does Miru manage all these tenants and partitions? HBase is used as the source of record for all stream activities for all tenants. These activity streams are pre partitioned by tenant and stored in activity timestamp order. Miru maintains a separate HBase table that maps tenant-id + stream partition-id to a list of hostnames. 
