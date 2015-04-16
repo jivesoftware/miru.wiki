@@ -1,1 +1,1 @@
-![Alt Basic Cluster](images/miru-logo.png)
+![Alt Logo](images/miru-logo.png)
