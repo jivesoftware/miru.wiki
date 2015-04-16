@@ -23,9 +23,11 @@
 
 
 
-TODO insert ingress diagram
-TODO insert ingress diagram explanation
-
+Step by step Ingress
+1. client creates a bla
+1. miru-writer recieved bla
+1. etc...
+![architecture](https://github.com/jivesoftware/miru/wiki/images/arch-ingress.png)
 
 TODO insert query diagram
 TODO insert ingress diagram explanation
