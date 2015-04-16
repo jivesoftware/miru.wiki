@@ -47,7 +47,9 @@ Since we want activities and read tracking to appear in active users inboxes as 
 
 Now that we have a clear understanding on how "Push backed up by Pull" works, let’s look at how it addresses failure cases.
 
-```Push -> backed up by <- Pull (Fault tolerance)```
+```
+Push -> backed up by <- Pull (Fault tolerance)
+```
 
 1. HBase region is down
   * Client cannot send new activities
