@@ -1,7 +1,5 @@
 #### ![Miru](https://github.com/jivesoftware/miru/wiki/images/miru-logo.png)
 
-![architecture](https://github.com/jivesoftware/miru/wiki/images/arch.png)
-
 Miru Services:
 * Miru WAL
     * TODO Description 
@@ -11,6 +9,10 @@ Miru Services:
     * TODO Description (link to Amza)
 * Miru Reader
     *TODO Description
+
+![architecture](https://github.com/jivesoftware/miru/wiki/images/arch.png)
+
+
 
 
 TODO insert ingress diagram
@@ -57,4 +59,3 @@ Push -> backed up by <- Pull (Fault tolerance)
   * Client can only route queries to last known (cached) partition topology
 2. One or more services are down, in a full GC, or unable to keep up with ingress
   * Client cannot forward events to downed services; however, downed, garbage collecting, or drowning services will catch up from the activity WAL
-
