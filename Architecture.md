@@ -1,14 +1,22 @@
 #### ![Miru](https://github.com/jivesoftware/miru/wiki/images/miru-logo.png)
 
-Miru Services:
-* Miru WAL
-    * TODO Description 
-* Miru Manage
-    * TODO Description (link to Amza)
-* Miru Writer
-    * TODO Description (link to Amza)
-* Miru Reader
-    *TODO Description
+#### Services
+
+* miru-wal
+
+  The system of record for ingressed activities. The WAL stores activity per tenant partition in time ascending order. The typical backing implementation is HBase.
+ 
+* miru-manage
+
+  The system of record for cluster layout, replica sets, and topology (replication status). Backing implementations include HBase as well as [Amza](https://github.com/jivesoftware/amza).
+
+* miru-writer
+
+  The point of ingress for clients. The writer is responsible for recording activities in the WAL and attempting delivery to the reader.
+
+* miru-reader
+
+  The point of egress for clients. The reader maintains up-to-date indexes for any replica sets it has been assigned, and serves queries on behalf of any tenant for which it holds a replica.
 
 ![architecture](https://github.com/jivesoftware/miru/wiki/images/arch.png)
 
@@ -27,7 +35,7 @@ TODO insert ingress diagram explanation
 
 Currently, HBase is used as the system of record for all activities across all tenants and their partitions. These activities are write-time partitioned and stored in activity timestamp order. Miru maintains a separate record (in HBase or an alternative durable, HA store) which maps tenant ID and time-ordered partition ID to a list of hosts (its replica set).
 
-#### How does Miru system achieve scalability and high availability?
+#### How does Miru achieve scalability and high availability?
 
 Miru indexes are both partitioned and replicated. Partitioning the index based on time lets us spread large customers across multiple nodes. High availability is solved by replicating partitions across nodes.
 
@@ -41,16 +49,15 @@ Since we want activities and read tracking to appear in active users inboxes as 
 
 ![Push-Pull Architecture](https://github.com/jivesoftware/miru/wiki/images/push-pull.png)
 
-1. An activity or read/unread event is ready to be sent by the client.
-2. In the background, the client polls HBase at a configurable interval for the list of Miru Services that are associated with the active tenants.
-3. The client sends events to the HBase-backed WAL.
-4. The client makes a best-effort attempt to send events to the appropriate hosts. If for any reason the event fails to be sent, the client simply gives up. The failed event will be process when the responsible service performs its next pull request.
-5. Each service polls HBase for the list of tenant partitions it is responsible to serve, and automatically adjusts what its serves accordingly. Each service additionally pulls from the activity WAL for active partitions, applying any changes that failed to apply during the client's best-effort push.
+1. An activity or read/unread event is delivered to *miru-writer* by the client. In the background, *miru-writer* polls *miru-manage* at a configurable interval for the list of *miru-readers* (the replica set) that are responsible for each tenant's active partition.
+2. Events are delivered by *miru-writer* to *miru-wal* (HBase). This constitutes successful delivery.
+3. A best-effort attempt is made by *miru-writer* to deliver the events to the responsible *miru-readers*. If for any reason the events cannot be sent, *miru-writer* simply gives up. The failed events will be processed when the responsible *miru-readers* make their next pull request (see next step).
+4. Each *miru-reader* polls *miru-manage* for the list of tenant partitions it needs to serve, and automatically adjusts what its serves accordingly. Each *miru-reader* additionally pulls from the activity WAL for active partitions, applying any changes that were missed during *miru-writer's* best-effort push.
 
 Now that we have a clear understanding on how "Push backed up by Pull" works, let’s look at how it addresses failure cases.
 
 ```
-Push -> backed up by <- Pull (Fault tolerance)
+Push (Latency) -> backed up by <- Pull (Fault tolerance)
 ```
 
 1. HBase region is down
