@@ -24,9 +24,9 @@
 
 
 Step by step Ingress
-1. client creates a bla
-1. miru-writer recieved bla
-1. etc...
+ 1. client creates a bla
+ 1. miru-writer recieved bla
+ 1. etc...
 ![architecture](https://github.com/jivesoftware/miru/wiki/images/arch-ingress.png)
 
 TODO insert query diagram
