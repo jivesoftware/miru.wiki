@@ -1,1 +1,1 @@
-![Alt Logo](images/miru-logo.png)
+![Alt Logo](wiki/images/miru-logo.png)
