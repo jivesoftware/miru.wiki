@@ -10,6 +10,7 @@ How does Miru system achieve scalability and high availability? Miru indexes are
 // TODO insert image
 
 Push -> backed up by <- Pull (Step by Step)
+
 1. An activity, a read or unread event is ready to be sent by the Miru Client. In the background Miru Client polls 2. HBase at a configurable interval for the list of Miru Services that are associated with the active tenants.
 3. Miru Client sends events to HBase backed WAL.
 4. Miru Client makes a best effort attempt to send events to applicable Miru Services. If for any reason the event fails to be sent the client simply gives up. The failed event will be process when the applicable Miru Service performs its next pull request.
