@@ -1,5 +1,5 @@
 ![Miru](/jivesoftware/miru/wiki/images/miru-logo.png) 
-#### Open source project published by [Jive Software](http://www.jivesoftware.com)
+Open source project published by [Jive Software](http://www.jivesoftware.com)
 
 #### Maintainers
 
