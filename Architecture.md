@@ -33,7 +33,7 @@
 
 ----------
 #### Manage: Step by step
-Miru's coordination of routing, partition location, and replication is async and convergent. Were partition should be located and how many times the are replicated is declared in *miru-manage* it is then up to the rest of the cluster to converge to the declaration. *miru-manage* maintains the following declarative tables.
+Miru's coordination of routing, partition location, and replication is async and convergent. Where a partition should be located and how many times the it is replicated is declared in *miru-manage*. It is then the responsibility of the cluster to converge according to the declaration. To that end, *miru-manage* maintains the following declarative tables:
  * Hosts: A list of the hosts that should be online to server partitions
  * Replication: A mapping of tenant-partition tuples to a list of hosts
  * Topology: A mapping of tenant-partition-host tuples to their replication status (offline, rebuilding, online)
