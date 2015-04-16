@@ -1,4 +1,4 @@
-#### Why we built ![Miru](https://github.com/jivesoftware/miru/wiki/images/miru-logo.png)
+#### ![Miru](https://github.com/jivesoftware/miru/wiki/images/miru-logo.png) Why we built it
 
 First of all, there are multiple well known open source projects which provide sharding and replication on top of Lucene. Jive has or is using SenseiDB, Solar, Katta, and ElasticSearch. They work, but the problem is that none of them fit our needs as well as we might like. For example, cramming multi-tenancy into them by using a "tenant ID" field as a filter in every search has inherent performance implications. Our tenants range in size from from tens to hundreds of thousands of users, and by sharing the same indexes we find ourselves in the situation where searching the smallest tenant is just as expensive as searching the largest tenant. Moreover, including a tenant field forces every search to traverse to the end of each field index because the tenant always constitutes the longest index.
 
