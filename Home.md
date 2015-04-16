@@ -1,4 +1,4 @@
-![Alt Logo](wiki/images/miru-logo.png)
+![Miru](wiki/images/miru-logo.png)
 
 * [Why we built Miru](https://github.com/jivesoftware/miru/wiki/Introduction)
 * [Miru's Architecture](https://github.com/jivesoftware/miru/wiki/Architecture)
