@@ -1,4 +1,5 @@
-#### ![Miru](https://github.com/jivesoftware/miru/wiki/images/miru-logo.png) Why we built it
+![Miru](https://github.com/jivesoftware/miru/wiki/images/miru-logo.png)
+#### Why we built it
 
 There are several well known open source projects which provide sharding and replication on top of Lucene. Jive has used or is currently using SenseiDB, Solar, Katta, and ElasticSearch. They work, but none of them are a good fit for multi-tenant datasets. For example, adding multi-tenancy through use of a "tenant ID" field filter in every query has inherent performance implications. Our tenants range in size from from tens to hundreds of thousands of users, and by sharing the same indexes we find ourselves in a situation where searching the smallest tenant incurs the same cost as searching the largest tenant. By including a tenant field we force every search to traverse to the end of each field index, because the tenant always constitutes the longest index.
 
