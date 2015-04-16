@@ -24,7 +24,7 @@ Here is a short list of features that existing technologies do not support that 
 In the process of digging through Lucene and its index data structures it was immediately apparent how much of Lucene and other Lucene-backed technologies are built around scoring. Scoring makes a lot of sense when you have a large number of items that are intrinsically unordered. However, this is not the case with streams, where documents are always viewed in time-descending order.
 
 If you remove all of the scoring concerns from Lucene you are left with bitsets and the ability to combine them using boolean operations (AND, OR, AND NOT, etc.). To mirror this capability, we found and focused our efforts on a pair of compressed bitmap libraries: [JavaEWAH](https://code.google.com/p/javaewah/) and [Roaring Bitmap](https://github.com/lemire/RoaringBitmap). With these libraries at our disposal, we had the necessary foundation to build a bit collider for inverted indexes. 
----
+
 Here is a list of some of different bitset distinctions we have and the questions they allow us to answer. 
 
  * Followable Bitsets: Each followable entity gets its own bitset which has the bits on for the activities which contained the followable entity. In search parlance these bitsets are typically called inverted indexes. Using these bitset we can build custom streams by AND a bunch of followable bitsets together. The result bitset when walked backwards gives us the activity ids to build a custom stream.
