@@ -6,7 +6,6 @@ How does Miru manage all these tenants and partitions? HBase is used as the sour
 
 How does Miru system achieve scalability and high availability? Miru indexes are both partitioned and replicated. Partitioning the index based on time allows us to spread large customers across multiple nodes. High availability is solved by replicating partitions across nodes. Several table in HBase are maintained by Miru to track partitions and replications. The first table is the Miru hosts table which simply contains a list of the hosts that should be online to server partitions. The second table stores a mapping of tenant-id to a list of partitions with host locations. The last table maps which which tenant-id may have partitions on which hosts. Since we want activities and read tracking to appear in active users inboxes as soon as possible we rely on a push model backed up by a pull model. The following diagram shows how push and pull work together to give us a low latency ingress with fault tolerance. 
 
-Push -> backed up by <- Pull (Step by Step)
 
 ![Miru](https://github.com/jivesoftware/miru/wiki/images/push-pull.png) Architecture
 
