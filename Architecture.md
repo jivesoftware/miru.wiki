@@ -33,6 +33,11 @@
 
 ----------
 #### Manage: Step by step
+Miru's coordination of routing, partition location, and replication is async and convergent. Were partition should be located and how many times the are replicated is declared in *miru-manage* it is then up to the rest of the cluster to converge to the declaration. *miru-manage* maintains the following declarative tables.
+ * Hosts: A list of the hosts that should be online to server partitions
+ * Replication: A mapping of tenant-partition tuples to a list of hosts
+ * Topology: A mapping of tenant-partition-host tuples to their replication status (offline, rebuilding, online)
+
 ![architecture](https://github.com/jivesoftware/miru/wiki/images/arch-manage.png)
 
 1. An administrator effects a manual change to one or more tenant topologies via *miru-manage*.
@@ -41,7 +46,7 @@
 
 ----------
 #### Pull Repair: Step by step
-We want activities and read tracking to appear in active users inboxes as soon as possible we rely on a push model explained above and are backed up by a pull model. The following diagram shows how push and pull mechanisms work together to give us low latency ingress with fault tolerance. 
+We want updates and read tracking to appear in active users inboxes as soon as possible we rely on a push model explained above and are backed up by a pull model. The following diagram shows how the pull mechanisms works. This in conjuncture with push model gives us low latency ingress with fault tolerance. 
 
 ![architecture](https://github.com/jivesoftware/miru/wiki/images/arch-pull-repair.png)
 
@@ -68,10 +73,16 @@ Currently, HBase is used as the system of record for all activities across all t
 
 Miru indexes are both partitioned and replicated. Partitioning the index based on time lets us spread large customers across multiple nodes. High availability is solved by replicating partitions across nodes.
 
-Several tables (HBase or alternative) are maintained by Miru to track partitions and replication, including:
+In Miru we address these problems by maintain an index per tenant. These indexes are further partitioned based on the number of activities. All tenants are given partitions with the same activity capacity. This uniform unit of capacity gives us the ability to move partitions around with a relatively stable understanding of cost which is agnostic of tenant. Once a given tenant fills up a partition they are given another partition which is randomly placed within the cluster. Query loads to these partition can still be unbalanced. This is where the random distribution of small and large customers will balance each other out. In cases where this random distribution isn’t enough or we want to treat a high paying customer or security sensitive customer specially, we need to be able to either increase the number of replicas or manually move replicas to other nodes. The Miru architecture supports both requirements. The following diagrams shows how tenants are spread around a three node cluster from both a partition distribution and replication perspective. (
 
-1. Hosts: A list of the hosts that should be online to server partitions
-2. Replication: A mapping of tenant-partition tuples to a list of hosts
-3. Topology: A mapping of tenant-partition-host tuples to their replication status (offline, rebuilding, online)
+#### Partition Distribution
+![architecture](https://github.com/jivesoftware/miru/wiki/images/arch-partitioning.png)
+
+
+#### Partition Replication
+![architecture](https://github.com/jivesoftware/miru/wiki/images/arch-replication.png)
+
+
+
 
 
