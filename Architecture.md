@@ -53,7 +53,10 @@
 ![architecture](https://github.com/jivesoftware/miru/wiki/images/arch-pull-repair.png)
 
 
-1. bla
+1. An activity or read/unread event is delivered to *miru-writer* by the client. In the background, *miru-writer* polls *miru-manage* at a configurable interval for the list of *miru-readers* (the replica set) that are responsible for each tenant's active partition.
+2. Events are written by *miru-writer* to *miru-wal* (HBase). This constitutes successful delivery (as reported to the client).
+3. A best-effort attempt is made by *miru-writer* to deliver the events to the responsible *miru-readers*. If for any reason the events cannot be sent, *miru-writer* simply gives up. The failed events will be processed when the responsible *miru-readers* make their next pull request for the partition (see next step).
+4. Each *miru-reader* polls *miru-manage* for the list of tenant partitions it needs to serve, and automatically adjusts what its serves accordingly. Each *miru-reader* additionally pulls from the activity WAL for active partitions, applying any changes that may have been missed during *miru-writer's* best-effort push.
 
 
 
@@ -86,10 +89,4 @@ Several tables (HBase or alternative) are maintained by Miru to track partitions
 
 Since we want activities and read tracking to appear in active users inboxes as soon as possible we rely on a push model backed up by a pull model. The following diagram shows how push and pull mechanisms work together to give us low latency ingress with fault tolerance. 
 
-![Push-Pull Architecture](https://github.com/jivesoftware/miru/wiki/images/push-pull.png)
-
-1. An activity or read/unread event is delivered to *miru-writer* by the client. In the background, *miru-writer* polls *miru-manage* at a configurable interval for the list of *miru-readers* (the replica set) that are responsible for each tenant's active partition.
-2. Events are written by *miru-writer* to *miru-wal* (HBase). This constitutes successful delivery (as reported to the client).
-3. A best-effort attempt is made by *miru-writer* to deliver the events to the responsible *miru-readers*. If for any reason the events cannot be sent, *miru-writer* simply gives up. The failed events will be processed when the responsible *miru-readers* make their next pull request for the partition (see next step).
-4. Each *miru-reader* polls *miru-manage* for the list of tenant partitions it needs to serve, and automatically adjusts what its serves accordingly. Each *miru-reader* additionally pulls from the activity WAL for active partitions, applying any changes that may have been missed during *miru-writer's* best-effort push.
 
