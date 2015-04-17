@@ -24,7 +24,7 @@ To put it another way, let's say you want the most recent 10 aggregate terms. We
 
 #### Distincts Plugin
 
-Akin to aggregate counts, Miru supports the collection of distinct terms for a particular field. However, gathering distincts additionally allows wildcard lookups in the form of term prefixes, e.g. gathering terms "cat," "camel," and "caribou" by requesting the term prefix "ca." Term indexing additionally supports numeric prefixes for true numeric range lookups by storing a lexicographical representation of the numeric bytes. In the absence of additional term filters, Miru optimizes the distinct term lookup by performing a range scan directly against the term lookup table.
+Akin to aggregate counts, Miru supports the collection of distinct terms for a particular field. However, gathering distincts additionally allows wildcard lookups in the form of term prefixes, e.g. gathering terms *cat*, *camel*, and *caribou* by requesting the term prefix *ca*. Term indexing additionally supports numeric prefixes for true numeric range lookups by storing a lexicographical representation of the numeric bytes. In the absence of additional term filters, Miru optimizes the distinct term lookup by performing a range scan directly against the term lookup table.
 
 #### Recommendations and Trending Plugins
 
