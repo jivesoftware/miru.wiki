@@ -1,6 +1,6 @@
 #### Why plugins?
 
-Unlike Lucene and similar bitset-backed technologies, Miru is designed to grant low-level access for greater versatility in how data is ingested and consumed.
+Unlike Lucene and similar bitset-backed technologies, Miru is designed to grant low-level access to its indexes for greater versatility in how data is ingested and consumed.
 
 While Miru handles ingress and indexing on behalf of clients, applications may use either the included or custom plugins to join and expose the underlying indexes.
 
@@ -21,3 +21,11 @@ newCardinality = newResultBitSet.cardinality();
 Now take note of the size (cardinality) of the new result. We know that the last set bit's aggregate term contained ```oldCardinality - newCardinality``` activities in common with the initial result. Since we have removed all the activities from the beginning result set, the basic subtraction of cardinalities gives us the number of activities contributing to the "count" of the initial aggregate term. At this point our new result no longer contains any activity relating to that term, and we can start the process all over by asking the new result set for its last set bit, and so on.
 
 To put it another way, let's say you want the most recent 10 aggregate terms. We know that we will have to subtract 10 bitsets from the initial result set. We determine which bitsets to subtract by leveraging the index of the last set bit to look up the activity and get the associated aggregate term. We have shown that we can do approximately 10,000 bitset subtractions in about 50 milliseconds. Taking 50 milliseconds as the time required to build the initial result set, we'll need about 100 milliseconds to aggregate 10,000 terms. Note: These timings are approximate and downplay the cost of forward lookups, and they will vary based on the distribution and cardinalities of all the bitsets that come into play. Despite this disclaimer, we find that a typical request needs at most 50 aggregate terms, so the characteristics of bitset aggregation are well within our latency tolerance.
+
+#### Distincts Plugin
+
+Akin to aggregate counts, Miru supports the collection of distinct terms for a particular field. However, gathering distincts additionally allows wildcard lookups in the form of term prefixes, e.g. gathering terms "cat," "camel," and "caribou" by requesting the term prefix "ca." Term indexing additionally supports numeric prefixes for true numeric range lookups by storing a lexicographical representation of the numeric bytes. In the absence of additional term filters, Miru optimizes the distinct term lookup by performing a range scan directly against the term lookup table.
+
+#### Recommendations and Trending Plugins
+
+Forthcoming.
