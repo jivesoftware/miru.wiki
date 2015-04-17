@@ -6,7 +6,7 @@ While Miru handles ingress and indexing on behalf of clients, applications may u
 
 #### Aggregate and Distinct Counts Plugins
 
-For aggregates and counts, bitsets keep on giving. While any combination of boolean operations (AND, OR, XOR, AND NOT, etc.) is being performed, we can track the number set (1) bits and, presto, we have counts! In various tests we performed the additional overhead to keep track of the count is negligible. In fact, this technique is used in parallel to track the ID of the last set bit. The count in conjunction with the index of the last set bit allows us efficiently to compute the raw count of aggregates, or to compose raw activities into streams with counts per aggregate.
+For aggregates and counts, bitsets keep on giving. While any combination of boolean operations (AND, OR, XOR, AND NOT, etc.) is being performed, we can track the number of set (1) bits and, presto, we have counts! In various tests we performed the additional overhead to keep track of the count is negligible. In fact, this technique is used in parallel to track the ID of the last set bit. The count in conjunction with the index of the last set bit allows us efficiently to compute the raw count of aggregates, or to compose raw activities into streams with counts per aggregate.
 
 To elaborate more on how we aggregate within Miru:
 
