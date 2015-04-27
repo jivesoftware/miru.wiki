@@ -29,7 +29,7 @@
 1. A client queries *miru-reader* for a specific tenant using a query plugin (see [Plugins](/jivesoftware/miru/wiki/Plugins)).
 2. A plugin receiver in *miru-reader* constructs a "solvable" and delegates to the internal query service.
 3. The tenant topology is fetched from *miru-manage* in order to route the query. Topology includes online/health status in order to select the ideal route (best replicas) through the topology. The topology is cached locally and fetched in bulk by a background task.
-4. With an ideal route selected, the primary *miru-reader* delivers the "solvable" to itself and/or to other *miru-readers* in the topology. Using [95th percentile failover](http://cacm.acm.org/magazines/2013/2/160173-the-tail-at-scale/abstract), the primary *miru-reader* collects the results and merges them incrementally for each subsequent tenant partition until the query is deemed "solved" and a response is delivered to the client.
+4. With an ideal route selected, the primary *miru-reader* delivers the "solvable" to itself and/or to other *miru-readers* in the topology. Using [95th percentile failover](http://www.barroso.org/publications/TheTailAtScale.pdf), the primary *miru-reader* collects the results and merges them incrementally for each subsequent tenant partition until the query is deemed "solved" and a response is delivered to the client.
 
 ----------
 #### Manage: Step by step
@@ -81,7 +81,6 @@ Query loads to these partitions can still be unbalanced. This is where the rando
 
 #### Partition Replication
 ![architecture](https://github.com/jivesoftware/miru/wiki/images/arch-replication.png)
-
 
 
 
